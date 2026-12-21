@@ -1,0 +1,30 @@
+name: Vérifier le code des paquets
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifier-code-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyse-statique:
+    name: Analyse statique de sécurité
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier le code Frython
+        run: python outils/verifier_paquet.py --tous

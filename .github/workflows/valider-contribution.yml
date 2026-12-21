@@ -1,0 +1,39 @@
+name: Valider la contribution
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: valider-contribution-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  structure:
+    name: Structure et fichiers autorisés
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Récupérer la branche de base
+        if: github.event_name == 'pull_request'
+        run: git fetch --no-tags origin "+refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+      - name: Vérifier la structure
+        if: github.event_name == 'push'
+        run: python outils/verifier_structure.py
+      - name: Vérifier la structure et les fichiers modifiés
+        if: github.event_name == 'pull_request'
+        run: python outils/verifier_structure.py --depuis "origin/${{ github.base_ref }}"
+      - name: Rejouer l'analyse statique
+        run: python outils/verifier_paquet.py --tous
