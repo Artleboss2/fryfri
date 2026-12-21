@@ -1,0 +1,57 @@
+name: Générer les fichiers de paquets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'paquets/**'
+      - 'outils/generer_paquets.py'
+      - 'outils/verifier_paquet.py'
+      - 'outils/verifier_structure.py'
+      - 'securite/regles.yml'
+      - '.github/workflows/generer-paquets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generer-paquets-main
+  cancel-in-progress: false
+
+jobs:
+  generer:
+    name: Générer les fichiers .fy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Générer les fichiers de paquets
+        run: python outils/generer_paquets.py
+
+      - name: Vérifier et valider les paquets
+        run: |
+          python outils/verifier_paquet.py --tous
+          python outils/verifier_structure.py
+
+      - name: Publier les fichiers générés
+        run: |
+          git add paquets
+          if git diff --cached --quiet -- paquets; then
+            echo "Fichiers .fy déjà à jour."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "paquets : génère les fichiers .fy automatiquement"
+          git pull --rebase origin main
+          git push origin HEAD:main
