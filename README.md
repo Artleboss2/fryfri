@@ -2,20 +2,25 @@
 
 Le dépôt officiel des paquets **Frython** (`.fy`).
 
-`fryfri` installe un paquet depuis ce dépôt, comme PyPI pour Python : chaque paquet est un fichier autonome `paquets/<nom>/<nom>.fy` qui contient son script d'installation Frython et son code.
+`frython --install NOM` (ou `fryfri --installer NOM`) installe un paquet depuis ce dépôt, comme PyPI pour Python : chaque paquet est un fichier autonome `paquets/<nom>/<nom>.fy` qui contient son script d'installation Frython et son code. Le nom se donne sans extension `.fy`.
 
 Tout le monde peut **forker** ce dépôt, ajouter un paquet dans une branche et ouvrir une **pull request**. Les contrôles GitHub Actions vérifient automatiquement que le code ne contient rien de dangereux avant toute fusion, puis le fichier `<nom>.fy` est généré automatiquement.
 
 ## Installer un paquet
 
 ```bash
+frython --install geometrie
+frython --install geometrie dates
+frython --paquets
+frython --retirer-paquet geometrie
+
+# Alias historiques
 fryfri --installer geometrie
-fryfri --installer geometrie dates
 fryfri --paquets
 fryfri --desinstaller geometrie
 ```
 
-`fryfri --installer geometrie` :
+`frython --install geometrie` (ou `fryfri --installer geometrie`) :
 
 1. télécharge `https://github.com/Artleboss2/fryfri/tree/main/paquets/geometrie/geometrie.fy` (via son adresse brute) ;
 2. vérifie la structure du fichier ;
@@ -35,9 +40,15 @@ afficher(geometrie.aire_cercle(3))
 | Paquet | Contenu |
 |---|---|
 | `algorithmes` | Tris, recherches, PGCD/PPCM, primalité, crible, diviseurs, Fibonacci |
+| `analyseur_html` | Analyse HTML simple : balises, attributs, liens, images, tableau, texte brut, entités |
+| `barre_progression` | Barres de progression, durées, débits et temps restant (inspiré de tqdm) |
 | `chaines` | Analyse et transformation de textes (accents, slug, camel/snake case) |
+| `chemins` | Chemins de fichiers en texte : joindre, normaliser, parent, extension (inspiré de pathlib) |
+| `configuration` | Fichiers INI en texte : sections, clés typées, fusion (inspiré de configparser) |
+| `couleurs_terminal` | Couleurs et styles ANSI pour le terminal (inspiré de colorama) |
 | `csv_simple` | Analyse et génération de CSV en texte (sans accès aux fichiers) |
 | `dates` | Calendrier grégorien, jour de semaine, formatage, ajout de jours, âge |
+| `donnees_json` | Analyse et génération JSON avec erreurs détaillées (inspiré de json) |
 | `exemple` | Paquet d'exemple : `saluer`, `moyenne` |
 | `fractions` | Arithmétique exacte sur des fractions `(numérateur, dénominateur)` |
 | `geometrie` | Aires et périmètres, volumes, angles et conversions |
@@ -46,8 +57,12 @@ afficher(geometrie.aire_cercle(3))
 | `probabilites` | Combinatoire, statistiques descriptives, espérance |
 | `statistiques` | `moyenne`, `maximum`, `minimum`, `etendue`, `normaliser` |
 | `structures` | `Pile`, `File`, `ListeChainee` |
+| `tableau_texte` | Tableaux alignés en texte : unicode, simple, Markdown, compact (inspiré de tabulate) |
+| `texte_emballage` | Emballage, indentation, colonnes, cadres et troncature de texte (inspiré de textwrap) |
+| `texte_yaml` | Lecture et écriture YAML simple : objets, listes, scalaires (inspiré de PyYAML) |
 | `unites` | Températures, longueurs, masses, volumes et vitesses |
 | `validation` | E-mails, entiers, décimaux, identifiants, codes postaux, mots de passe |
+| `videos` | Analyse d'adresses vidéo, manifestes M3U8, qualités, durées et noms de fichiers (inspiré de yt-dlp) |
 
 ## Ajouter un paquet
 
