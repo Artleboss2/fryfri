@@ -1,44 +1,111 @@
-# frython-packages
+# fryfri
 
-Dépôt communautaire des paquets **Frython** (`.fy`).
+Le dépôt officiel des paquets **Frython** (`.fy`).
 
-Tout le monde peut **forker** ce dépôt, ajouter un paquet dans une branche et ouvrir une **pull request**. Les contrôles GitHub Actions vérifient automatiquement que le code ne contient rien de dangereux avant toute fusion.
+`fryfri` installe un paquet depuis ce dépôt, comme PyPI pour Python : chaque paquet est un fichier autonome `paquets/<nom>/<nom>.fy` qui contient son script d'installation Frython et son code.
+
+Tout le monde peut **forker** ce dépôt, ajouter un paquet dans une branche et ouvrir une **pull request**. Les contrôles GitHub Actions vérifient automatiquement que le code ne contient rien de dangereux avant toute fusion, puis le fichier `<nom>.fy` est généré automatiquement.
+
+## Installer un paquet
+
+```bash
+fryfri --installer geometrie
+fryfri --installer geometrie dates
+fryfri --paquets
+fryfri --desinstaller geometrie
+```
+
+`fryfri --installer geometrie` :
+
+1. télécharge `https://github.com/Artleboss2/fryfri/tree/main/paquets/geometrie/geometrie.fy` (via son adresse brute) ;
+2. vérifie la structure du fichier ;
+3. lance le script d'installation Frython situé dans le fichier ;
+4. installe le paquet dans `~/.frython/paquets/geometrie/`.
+
+Le paquet s'utilise ensuite normalement :
+
+```python
+importer geometrie
+
+afficher(geometrie.aire_cercle(3))
+```
+
+## Paquets disponibles
+
+| Paquet | Contenu |
+|---|---|
+| `algorithmes` | Tris, recherches, PGCD/PPCM, primalité, crible, diviseurs, Fibonacci |
+| `chaines` | Analyse et transformation de textes (accents, slug, camel/snake case) |
+| `csv_simple` | Analyse et génération de CSV en texte (sans accès aux fichiers) |
+| `dates` | Calendrier grégorien, jour de semaine, formatage, ajout de jours, âge |
+| `exemple` | Paquet d'exemple : `saluer`, `moyenne` |
+| `fractions` | Arithmétique exacte sur des fractions `(numérateur, dénominateur)` |
+| `geometrie` | Aires et périmètres, volumes, angles et conversions |
+| `markdown_simple` | Markdown simple vers HTML avec échappement |
+| `pourcentages` | Remises, augmentations, variations, taxes, intérêts et prêts |
+| `probabilites` | Combinatoire, statistiques descriptives, espérance |
+| `statistiques` | `moyenne`, `maximum`, `minimum`, `etendue`, `normaliser` |
+| `structures` | `Pile`, `File`, `ListeChainee` |
+| `unites` | Températures, longueurs, masses, volumes et vitesses |
+| `validation` | E-mails, entiers, décimaux, identifiants, codes postaux, mots de passe |
 
 ## Ajouter un paquet
 
 1. Forkez ce dépôt.
-2. Créez une branche : `git switch -c paquet/mon-paquet`.
-3. Créez un dossier `paquets/mon_paquet/` contenant au minimum :
-   - `__init__.fy` : point d'entrée du paquet ;
-   - `README.md` : description, fonctions, exemples et licence ;
-   - `exemple.fy` : exemple exécutable avec Frython.
-4. Écrivez du code Frython lisible. Pas de code obfusqué, pas d'exécution dynamique, pas d'accès réseau, pas de commandes système.
-5. Lancez le contrôle local :
+2. Créez une branche : `git switch -c paquet/mon_paquet`.
+3. Créez le dossier `paquets/mon_paquet/` :
+
+   ```text
+   paquets/
+     mon_paquet/
+       mon_paquet.fy        # généré automatiquement, ne pas modifier à la main
+       README.md
+       demonstration.fy
+       source/
+         __init__.fy
+   ```
+
+   - `source/__init__.fy` : point d'entrée du paquet (le script d'installation le renomme en `mon_paquet.fy` lors de l'installation) ;
+   - `source/*.fy` : sous-modules `.fy` éventuels ;
+   - `README.md` : description, fonctions, exemple et licence ;
+   - `demonstration.fy` : court exemple exécutable avec Frython après installation.
+4. Écrivez du code Frython lisible. Pas de code obfusqué, pas d'exécution dynamique, pas d'accès réseau, pas de commandes système, pas d'accès aux fichiers.
+5. Lancez les contrôles locaux :
 
    ```bash
    python outils/verifier_paquet.py --tous
    python outils/verifier_structure.py
+   python outils/generer_paquets.py
    ```
 
-   Le module `fichiers` (et ses alias `fs`, `fichier`, `systeme_fichiers`) est interdit, tout comme `ouvrir`/`open`, les appels de lecture, d'écriture ou de suppression de fichiers et les imports système ou réseau. Les workflows GitHub Actions relancent ces contrôles sur chaque pull request.
+   Le module `fichiers` (et ses alias `fs`, `fichier`, `systeme_fichiers`) est interdit, tout comme `ouvrir`/`open`, les appels de lecture, d'écriture ou de suppression de fichiers et les imports système ou réseau.
 
-6. Commitez, poussez votre branche et ouvrez une pull request.
+6. Commitez, poussez votre branche et ouvrez une pull request. Le workflow **Générer les fichiers de paquets** crée ou met à jour `paquets/mon_paquet/mon_paquet.fy` automatiquement après la fusion sur `main`.
 
-Un paquet peut contenir des sous-modules `.fy` et des fichiers Markdown. Il ne doit contenir aucun exécutable, script shell, bibliothèque binaire ou fichier caché.
+Le fichier `<nom>.fy` est généré par `outils/generer_paquets.py` à partir de `source/` :
+
+- il commence par `#@@FRYFRI:PAQUET <nom>@@` ;
+- il contient le script d'installation Frython entre `#@@FRYFRI:INSTALLATION:DEBUT@@` et `#@@FRYFRI:INSTALLATION:FIN@@` ;
+- il contient le code du paquet, encodé en commentaires `#|`, entre `#@@FRYFRI:PAQUET:DEBUT@@` et `#@@FRYFRI:PAQUET:FIN@@`.
 
 ## Structure
 
 ```text
 paquets/
-  exemple/
-    __init__.fy
+  <nom>/
+    <nom>.fy            # fichier autonome généré (script d'installation + paquet)
     README.md
-    exemple.fy
+    demonstration.fy
+    source/
+      __init__.fy
 outils/
-  verifier_paquet.py
+  generer_paquets.py    # génère paquets/<nom>/<nom>.fy
+  verifier_paquet.py    # analyse statique de sécurité
+  verifier_structure.py # structure et fichiers autorisés
 securite/
   regles.yml
 .github/workflows/
+  generer-paquets.yml
   verifier-code.yml
   valider-contribution.yml
 ```
