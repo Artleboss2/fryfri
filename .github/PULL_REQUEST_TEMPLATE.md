@@ -7,9 +7,10 @@
 
 ## Contenu
 
-- [ ] `paquets/<nom>/__init__.fy` est présent
+- [ ] `paquets/<nom>/source/__init__.fy` est présent
 - [ ] `paquets/<nom>/README.md` décrit les fonctions et donne un exemple
-- [ ] `paquets/<nom>/exemple.fy` s'exécute avec Frython
+- [ ] `paquets/<nom>/demonstration.fy` s'exécute avec Frython après installation
+- [ ] Le fichier `paquets/<nom>/<nom>.fy` est généré par `python outils/generer_paquets.py` (ou sera généré par GitHub Actions après fusion)
 - [ ] Le code est lisible, en français, sans obfuscation
 - [ ] Aucun accès réseau, processus, exécution dynamique ou fichier système
 - [ ] `python outils/verifier_paquet.py --tous` et `python outils/verifier_structure.py` passent localement
