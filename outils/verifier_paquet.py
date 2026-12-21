@@ -159,6 +159,9 @@ def verifier_tout(regles: dict) -> tuple[int, list[str]]:
     paquets = [p for p in sorted(PAQUETS.iterdir()) if p.is_dir() and not p.name.startswith(".")]
     total_fichiers = 0
     for paquet in paquets:
+        for requis in regles.get("fichiers_obligatoires", []):
+            if not (paquet / requis).is_file():
+                problemes.append(f"{paquet.name}: fichier obligatoire manquant « {requis} »")
         fichiers = lister_fichiers_paquet(paquet)
         if len(fichiers) > int(regles.get("fichiers_max_par_paquet", 200)):
             problemes.append(f"{paquet.name}: trop de fichiers ({len(fichiers)})")

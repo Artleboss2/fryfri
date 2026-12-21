@@ -29,7 +29,7 @@ Le contrôle automatique refuse notamment :
 1. Fourchez le dépôt.
 2. Créez une branche `paquet/<nom>`.
 3. Ajoutez uniquement les fichiers de votre paquet et, si besoin, sa documentation.
-4. Lancez `python outils/verifier_paquet.py --tous` et corrigez les erreurs.
+4. Lancez `python outils/verifier_paquet.py --tous` puis `python outils/verifier_structure.py`, et corrigez les erreurs. Le module `fichiers` et toute lecture/écriture/suppression de fichiers sont interdits.
 5. Ouvrez une pull request avec le modèle fourni.
 6. Répondez aux retours des mainteneurs. Une fusion n'est jamais automatique.
 

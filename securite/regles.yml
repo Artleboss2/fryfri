@@ -21,6 +21,10 @@ imports_interdits:
   - multiprocessus
   - threading
   - fil
+  - fichiers
+  - fichier
+  - fs
+  - systeme_fichiers
   - importlib
   - importer_module
   - builtins
@@ -90,6 +94,22 @@ appels_interdits:
   - fichiers.mkdir
   - fichiers.chmod
   - fichiers.lire_octets
+  - fichiers.lire_texte
+  - fichiers.lister
+  - fichiers.parcourir
+  - ecrire
+  - ecrire_texte
+  - ecrire_octets
+  - effacer
+  - deplacer
+  - renommer
+  - creer_dossier
+  - mkdir
+  - chmod
+  - lire_texte
+  - lire_octets
+  - parcourir
+  - lister
   - ouvrir
   - open
   - requete

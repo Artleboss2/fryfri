@@ -17,7 +17,10 @@ Tout le monde peut **forker** ce dépôt, ajouter un paquet dans une branche et 
 
    ```bash
    python outils/verifier_paquet.py --tous
+   python outils/verifier_structure.py
    ```
+
+   Le module `fichiers` (et ses alias `fs`, `fichier`, `systeme_fichiers`) est interdit, tout comme `ouvrir`/`open`, les appels de lecture, d'écriture ou de suppression de fichiers et les imports système ou réseau. Les workflows GitHub Actions relancent ces contrôles sur chaque pull request.
 
 6. Commitez, poussez votre branche et ouvrez une pull request.
 
