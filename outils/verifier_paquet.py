@@ -2,9 +2,14 @@
 # -*- coding: utf-8 -*-
 """Analyse statique des paquets Frython.
 
+Les sources analysées sont paquets/<nom>/source/**/*.fy et
+paquets/<nom>/demonstration.fy. Le fichier généré paquets/<nom>/<nom>.fy
+contient aussi le script d'installation : il est produit par
+outils/generer_paquets.py et n'est pas analysé comme du code de paquet.
+
 Usage :
     python outils/verifier_paquet.py --tous
-    python outils/verifier_paquet.py paquets/mon_paquet/__init__.fy
+    python outils/verifier_paquet.py paquets/mon_paquet/source/__init__.fy
 """
 from __future__ import annotations
 
@@ -84,6 +89,18 @@ def compiler_motif(motif: str) -> re.Pattern:
     return re.compile(motif, re.IGNORECASE)
 
 
+def est_paquet_genere(chemin: Path) -> bool:
+    """Indique si le chemin est le fichier généré paquets/<nom>/<nom>.fy."""
+    try:
+        chemin = chemin.resolve()
+        return (
+            chemin.parent.parent == PAQUETS.resolve()
+            and chemin.name == f"{chemin.parent.name}.fy"
+        )
+    except OSError:
+        return False
+
+
 def verifier_fichier(chemin: Path, regles: dict) -> list[str]:
     problemes: list[str] = []
     try:
@@ -151,6 +168,21 @@ def lister_fichiers_paquet(dossier: Path) -> list[Path]:
     return sorted(fichiers)
 
 
+def fichiers_a_analyser(paquet: Path, fichiers: list[Path]) -> list[Path]:
+    """Sélectionne les sources de paquet : source/**/*.fy et demonstration.fy."""
+    a_analyser = []
+    for fichier in fichiers:
+        if est_paquet_genere(fichier):
+            continue
+        if fichier.suffix.lower() != ".fy":
+            continue
+        if fichier.name == "demonstration.fy" and fichier.parent == paquet:
+            a_analyser.append(fichier)
+        elif paquet.joinpath("source") in fichier.parents:
+            a_analyser.append(fichier)
+    return a_analyser
+
+
 def verifier_tout(regles: dict) -> tuple[int, list[str]]:
     problemes: list[str] = []
     if not PAQUETS.is_dir():
@@ -165,6 +197,7 @@ def verifier_tout(regles: dict) -> tuple[int, list[str]]:
         fichiers = lister_fichiers_paquet(paquet)
         if len(fichiers) > int(regles.get("fichiers_max_par_paquet", 200)):
             problemes.append(f"{paquet.name}: trop de fichiers ({len(fichiers)})")
+        a_analyser = set(fichiers_a_analyser(paquet, fichiers))
         for fichier in fichiers:
             total_fichiers += 1
             rel = fichier.relative_to(RACINE)
@@ -177,7 +210,7 @@ def verifier_tout(regles: dict) -> tuple[int, list[str]]:
             if fichier.suffix.lower() not in extensions:
                 problemes.append(f"{rel}: extension interdite « {fichier.suffix or '(aucune)'} »")
                 continue
-            if fichier.suffix.lower() == ".fy":
+            if fichier in a_analyser:
                 problemes.extend(verifier_fichier(fichier, regles))
     return total_fichiers, problemes
 
@@ -205,20 +238,25 @@ def main() -> int:
         return 0
 
     problemes = []
+    analyses = 0
     for nom in args.fichiers:
         chemin = Path(nom)
         if not chemin.is_absolute():
             chemin = RACINE / chemin
         if not chemin.is_file():
             problemes.append(f"{nom}: fichier introuvable")
+        elif est_paquet_genere(chemin):
+            # Fichier généré : son contenu vient uniquement des sources analysées.
+            continue
         else:
+            analyses += 1
             problemes.extend(verifier_fichier(chemin, regles))
     if problemes:
         print(f"❌ {len(problemes)} problème(s) détecté(s) :", file=sys.stderr)
         for p in problemes:
             print(" -", p, file=sys.stderr)
         return 1
-    print(f"✅ Analyse statique OK : {len(args.fichiers)} fichier(s) vérifié(s).")
+    print(f"✅ Analyse statique OK : {analyses} fichier(s) vérifié(s).")
     return 0
 
 
