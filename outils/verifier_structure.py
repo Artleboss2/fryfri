@@ -2,6 +2,15 @@
 # -*- coding: utf-8 -*-
 """Vérifie la structure des paquets et les fichiers modifiés par une pull request.
 
+Structure attendue d'un paquet :
+    paquets/<nom>/
+      <nom>.fy            fichier généré (script d'installation + paquet)
+      README.md
+      demonstration.fy
+      source/
+        __init__.fy
+        ...               sous-modules .fy éventuels
+
 Usage :
     python outils/verifier_structure.py
     python outils/verifier_structure.py --depuis origin/main
@@ -56,6 +65,7 @@ def verifier_structure(regles: dict) -> list[str]:
     paquets = [p for p in sorted(PAQUETS.iterdir()) if not p.name.startswith(".")]
     if not paquets:
         return ["aucun paquet dans paquets/"]
+
     for paquet in paquets:
         if paquet.is_symlink():
             problemes.append(f"paquets/{paquet.name}: lien symbolique interdit")
@@ -64,15 +74,47 @@ def verifier_structure(regles: dict) -> list[str]:
             problemes.append(f"paquets/{paquet.name}: seul un dossier de paquet est autorisé")
             continue
         if not NOM_PAQUET.match(paquet.name):
-            problemes.append(f"paquets/{paquet.name}: nom invalide (minuscules, chiffres et _ uniquement)")
+            problemes.append(
+                f"paquets/{paquet.name}: nom invalide (minuscules, chiffres et _ uniquement)"
+            )
         for requis in obligatoires:
             if not (paquet / requis).is_file():
                 problemes.append(f"paquets/{paquet.name}: fichier obligatoire manquant « {requis} »")
-        fichiers = []
-        for racine, dossiers, noms in os.walk(paquet, followlinks=False):
-            dossiers[:] = [d for d in dossiers if not d.startswith(".") and d != "__pycache__"]
-            for nom in noms:
-                fichiers.append(Path(racine) / nom)
+
+        # Seuls ces éléments sont autorisés à la racine du paquet.
+        autorises_racine = {"README.md", "demonstration.fy", f"{paquet.name}.fy", "source"}
+        for entree in sorted(paquet.iterdir()):
+            if entree.name.startswith("."):
+                problemes.append(f"{entree.relative_to(RACINE).as_posix()}: fichier caché interdit")
+            elif entree.name not in autorises_racine:
+                problemes.append(
+                    f"{entree.relative_to(RACINE).as_posix()}: élément non autorisé à la racine du paquet"
+                )
+
+        fichiers: list[Path] = []
+        if (paquet / "source").is_symlink():
+            problemes.append(f"paquets/{paquet.name}/source: lien symbolique interdit")
+            continue
+        if (paquet / "source").is_dir():
+            for racine, dossiers, noms in os.walk(paquet / "source", followlinks=False):
+                for dossier in list(dossiers):
+                    complet = Path(racine) / dossier
+                    if dossier.startswith("."):
+                        problemes.append(
+                            f"{complet.relative_to(RACINE).as_posix()}: dossier caché interdit"
+                        )
+                    if complet.is_symlink():
+                        problemes.append(
+                            f"{complet.relative_to(RACINE).as_posix()}: lien symbolique interdit"
+                        )
+                dossiers[:] = [d for d in dossiers if not d.startswith(".")]
+                for nom in noms:
+                    fichiers.append(Path(racine) / nom)
+        for racine_fixe in ("README.md", "demonstration.fy", f"{paquet.name}.fy"):
+            chemin = paquet / racine_fixe
+            if chemin.is_file() and not chemin.is_symlink():
+                fichiers.append(chemin)
+
         if len(fichiers) > max_fichiers:
             problemes.append(f"paquets/{paquet.name}: trop de fichiers ({len(fichiers)} > {max_fichiers})")
         for fichier in sorted(fichiers):
@@ -86,16 +128,22 @@ def verifier_structure(regles: dict) -> list[str]:
             if fichier.suffix.lower() not in extensions:
                 problemes.append(f"{rel}: extension interdite « {fichier.suffix or '(aucune)'} »")
                 continue
-            if fichier.stat().st_size == 0:
-                problemes.append(f"{rel}: fichier vide")
-                continue
-            if fichier.stat().st_size > taille_max:
-                problemes.append(f"{rel}: fichier trop volumineux ({fichier.stat().st_size} octets)")
+            if paquet.joinpath("source") in fichier.parents and fichier.suffix.lower() != ".fy":
+                problemes.append(f"{rel}: seul un fichier .fy est autorisé dans source/")
                 continue
             try:
+                taille = fichier.stat().st_size
+                if taille == 0:
+                    problemes.append(f"{rel}: fichier vide")
+                    continue
+                if taille > taille_max:
+                    problemes.append(f"{rel}: fichier trop volumineux ({taille} octets)")
+                    continue
                 fichier.read_bytes().decode("utf-8")
             except UnicodeDecodeError:
                 problemes.append(f"{rel}: fichier non UTF-8")
+            except OSError as exc:
+                problemes.append(f"{rel}: lecture impossible ({exc})")
     return problemes
 
 
