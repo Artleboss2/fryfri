@@ -1,0 +1,35 @@
+name: Signaler un paquet
+description: Signaler un bug, une demande ou un problème de sécurité non confidentiel.
+title: "[Paquet] "
+labels: ["signalement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pour un problème de sécurité sensible, n'utilisez pas ce formulaire : écrivez à security@frython.dev.
+  - type: input
+    id: paquet
+    attributes:
+      label: Paquet concerné
+      placeholder: nom_du_paquet
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Expliquez le problème ou la demande.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Exemple minimal
+      description: Code ou étapes pour reproduire.
+  - type: checkboxes
+    id: securite
+    attributes:
+      label: Confirmation
+      options:
+        - label: Ce signalement ne contient pas d'information de sécurité confidentielle.
+          required: true
