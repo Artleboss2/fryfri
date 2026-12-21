@@ -54,6 +54,35 @@ def chemin_autorise(chemin: str) -> bool:
     return chemin in RACINES_AUTORISEES
 
 
+def est_fichier_genere(chemin: str) -> bool:
+    """Indique si le chemin est paquets/<nom>/<nom>.fy."""
+    parties = Path(chemin).parts
+    return (
+        len(parties) == 3
+        and parties[0] == "paquets"
+        and parties[2] == f"{parties[1]}.fy"
+    )
+
+
+def verifier_fichier_genere(chemin: str) -> list[str]:
+    """Refuse un fichier <nom>.fy modifié à la main dans une pull request."""
+    cible = RACINE / chemin
+    if not cible.is_file():
+        return []
+    from generer_paquets import generer_paquet
+
+    try:
+        attendu = generer_paquet(cible.parent)
+    except (OSError, ValueError) as exc:
+        return [f"{chemin}: fichier généré invalide ({exc})"]
+    if cible.read_text(encoding="utf-8") != attendu:
+        return [
+            f"{chemin}: fichier généré modifié à la main "
+            f"(modifiez paquets/{cible.parent.name}/source/ ; le workflow le régénère sur main)"
+        ]
+    return []
+
+
 def verifier_structure(regles: dict) -> list[str]:
     problemes: list[str] = []
     if not PAQUETS.is_dir():
@@ -168,6 +197,8 @@ def main() -> int:
         for chemin in modifies:
             if not chemin_autorise(chemin):
                 problemes.append(f"{chemin}: modification interdite en pull request (seul paquets/ est accepté)")
+            elif est_fichier_genere(chemin):
+                problemes.extend(verifier_fichier_genere(chemin))
     problemes.extend(verifier_structure(regles))
     if problemes:
         print(f"❌ {len(problemes)} problème(s) de structure :", file=sys.stderr)
