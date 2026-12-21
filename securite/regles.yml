@@ -1,0 +1,129 @@
+# Règles du contrôle automatique des paquets Frython.
+# Ce fichier est lu par outils/verifier_paquet.py (sans dépendance externe).
+version: 1
+
+imports_interdits:
+  - os
+  - systeme_exploitation
+  - sous_processus
+  - subprocess
+  - socket
+  - urllib
+  - http
+  - requests
+  - web
+  - ctypes
+  - shutil
+  - ftplib
+  - smtplib
+  - telnetlib
+  - multiprocessing
+  - multiprocessus
+  - threading
+  - fil
+  - importlib
+  - importer_module
+  - builtins
+  - inspect
+  - pty
+  - signal
+
+mots_interdits:
+  - eval
+  - evaluer
+  - évaluer
+  - exec
+  - executer
+  - exécuter
+  - executer_fichier
+  - compile
+  - compiler
+  - __import__
+  - __importer__
+  - __builtins__
+  - __globals__
+  - __subclasses__
+  - __class__
+  - __mro__
+  - __code__
+  - __closure__
+  - __loader__
+  - __spec__
+  - __dict__
+  - getattr
+  - obtenir_attribut
+  - setattr
+  - definir_attribut
+  - delattr
+  - supprimer_attribut
+  - globals
+  - locals
+  - vars
+  - breakpoint
+  - point_de_rupture
+  - ctypes
+  - system
+  - popen
+  - os.system
+  - subprocess
+  - powershell
+  - cmd.exe
+  - bash
+  - sh -c
+  - curl
+  - wget
+  - nc -e
+  - base64.b64decode
+  - codecs.decode
+  - marshal.loads
+  - pickle.loads
+
+appels_interdits:
+  - fichiers.ecrire
+  - fichiers.ecrire_texte
+  - fichiers.ecrire_octets
+  - fichiers.supprimer
+  - fichiers.effacer
+  - fichiers.deplacer
+  - fichiers.renommer
+  - fichiers.creer_dossier
+  - fichiers.mkdir
+  - fichiers.chmod
+  - fichiers.lire_octets
+  - ouvrir
+  - open
+  - requete
+  - urlopen
+  - socket
+  - sous_processus
+
+motifs_interdits:
+  - 'https?://'
+  - 'ftp://'
+  - 'file://'
+  - 'data:text/html'
+  - '\.\.[/\\]'
+  - '["''](?:\.\./|\.\.\\)'
+  - '["'']/(?:etc|proc|sys|dev|root|home|var|usr|bin|sbin|boot)/'
+  - '["''][A-Za-z]:\\'
+  - '(?i)\.ssh|id_rsa|known_hosts|authorized_keys'
+  - '(?i)windows[/\\]system32|startup|autorun|registry'
+  - '\\x[0-9a-fA-F]{2}(?:\\x[0-9a-fA-F]{2}){5,}'
+  - '\\u[0-9a-fA-F]{4}(?:\\u[0-9a-fA-F]{4}){5,}'
+  - '[A-Za-z0-9+/]{160,}={0,2}'
+  - '[0-9a-fA-F]{160,}'
+
+extensions_autorisees:
+  - .fy
+  - .md
+  - .txt
+  - .json
+
+fichiers_obligatoires:
+  - __init__.fy
+  - README.md
+  - exemple.fy
+
+taille_max_octets: 200000
+fichiers_max_par_paquet: 200
+longueur_ligne_max: 600
