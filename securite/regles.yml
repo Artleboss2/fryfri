@@ -74,6 +74,13 @@ mots_interdits:
   - cmd.exe
   - bash
   - sh -c
+  - ouvrir
+  - open
+  - read
+  - write
+  - readline
+  - readlines
+  - writelines
   - curl
   - wget
   - nc -e
