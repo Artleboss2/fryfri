@@ -1,6 +1,6 @@
 # Règles du contrôle automatique des paquets Frython.
 # Ce fichier est lu par outils/verifier_paquet.py (sans dépendance externe).
-version: 1
+version: 2
 
 imports_interdits:
   - os
@@ -140,9 +140,9 @@ extensions_autorisees:
   - .json
 
 fichiers_obligatoires:
-  - __init__.fy
+  - source/__init__.fy
   - README.md
-  - exemple.fy
+  - demonstration.fy
 
 taille_max_octets: 200000
 fichiers_max_par_paquet: 200
