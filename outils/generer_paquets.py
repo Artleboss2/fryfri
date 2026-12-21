@@ -80,6 +80,7 @@ def installer_{nom}():
     courant = Rien
     contenu = []
     pour ligne dans lignes:
+        ligne = ligne.remplacer("\\r", "")
         si ligne.commencer_par("#@@FRYFRI:FICHIER "):
             morceau = ligne[18:]
             courant = morceau[0:longueur(morceau) - 2]
