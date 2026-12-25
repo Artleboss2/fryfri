@@ -40,24 +40,39 @@ afficher(geometrie.aire_cercle(3))
 | Paquet | Contenu |
 |---|---|
 | `algorithmes` | Tris, recherches, PGCD/PPCM, primalité, crible, diviseurs, Fibonacci |
+| `analyse_numerique` | Intégration, dérivées, racines, interpolation, moindres carrés, polynômes (inspiré de scipy) |
+| `analyse_reseau` | Validation IP/CIDR, ports, commande nmap et lecture des sorties XML ou grepable (inspiré de python-nmap) |
 | `analyseur_html` | Analyse HTML simple : balises, attributs, liens, images, tableau, texte brut, entités |
+| `apprentissage` | k plus proches voisins, k-moyennes, régression linéaire, matrice de confusion, précision/rappel (inspiré de scikit-learn) |
+| `arguments_cli` | Analyse d'arguments, options, alias, valeurs par défaut et texte d'aide (inspiré de argparse et click) |
 | `barre_progression` | Barres de progression, durées, débits et temps restant (inspiré de tqdm) |
 | `chaines` | Analyse et transformation de textes (accents, slug, camel/snake case) |
 | `chemins` | Chemins de fichiers en texte : joindre, normaliser, parent, extension (inspiré de pathlib) |
+| `chiffrement` | Base64, hexadécimal, César, Vigenère, XOR, SHA-256, signature et dérivation de clé (inspiré de cryptography) |
 | `configuration` | Fichiers INI en texte : sections, clés typées, fusion (inspiré de configparser) |
 | `couleurs_terminal` | Couleurs et styles ANSI pour le terminal (inspiré de colorama) |
 | `csv_simple` | Analyse et génération de CSV en texte (sans accès aux fichiers) |
 | `dates` | Calendrier grégorien, jour de semaine, formatage, ajout de jours, âge |
+| `donnees_fictives` | Générateur reproductible de noms, adresses, courriels, sociétés, phrases et dates en français (inspiré de Faker) |
 | `donnees_json` | Analyse et génération JSON avec erreurs détaillées (inspiré de json) |
 | `exemple` | Paquet d'exemple : `saluer`, `moyenne` |
 | `fractions` | Arithmétique exacte sur des fractions `(numérateur, dénominateur)` |
+| `gabarits` | Moteur de gabarits texte : variables, conditions, boucles et filtres (inspiré de Jinja2) |
 | `geometrie` | Aires et périmètres, volumes, angles et conversions |
+| `graphes` | Graphes pondérés : parcours, chemins courts, composantes, tri topologique (inspiré de networkx) |
+| `graphiques_texte` | Barres, histogrammes, courbes, sparklines et nuages de points en texte (inspiré de matplotlib) |
+| `liens_web` | Analyse et construction d'adresses, paramètres et en-têtes (inspiré de requests et urllib) |
 | `markdown_simple` | Markdown simple vers HTML avec échappement |
+| `matrices` | Calcul matriciel : produit, transposée, déterminant, inverse, résolution (inspiré de numpy) |
 | `pourcentages` | Remises, augmentations, variations, taxes, intérêts et prêts |
 | `probabilites` | Combinatoire, statistiques descriptives, espérance |
+| `processeur` | Émulateur de processeur à registres : instructions, mémoire, pile, appels (inspiré d'Unicorn) |
+| `requetes_sql` | Construction et analyse de requêtes SQL en texte : SELECT, INSERT, UPDATE, DELETE, paramètres (inspiré de sqlite3 et SQLAlchemy) |
+| `schemas` | Validation de dictionnaires par schéma : types, bornes, choix, listes, erreurs détaillées (inspiré de pydantic) |
 | `statistiques` | `moyenne`, `maximum`, `minimum`, `etendue`, `normaliser` |
 | `structures` | `Pile`, `File`, `ListeChainee` |
 | `tableau_texte` | Tableaux alignés en texte : unicode, simple, Markdown, compact (inspiré de tabulate) |
+| `tableaux_donnees` | Tableaux de données : colonnes, filtres, tri, regroupement, jointure, pivot (inspiré de pandas) |
 | `texte_emballage` | Emballage, indentation, colonnes, cadres et troncature de texte (inspiré de textwrap) |
 | `texte_yaml` | Lecture et écriture YAML simple : objets, listes, scalaires (inspiré de PyYAML) |
 | `unites` | Températures, longueurs, masses, volumes et vitesses |
