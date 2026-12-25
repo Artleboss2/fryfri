@@ -1,0 +1,40 @@
+importer graphes
+
+"""Démonstration du paquet graphes."""
+
+reseau = graphes.creer_graphe()
+graphes.ajouter_arete(reseau, "Paris", "Lyon", 2)
+graphes.ajouter_arete(reseau, "Lyon", "Marseille", 3)
+graphes.ajouter_arete(reseau, "Paris", "Lille", 1)
+graphes.ajouter_arete(reseau, "Paris", "Marseille", 6)
+graphes.ajouter_arete(reseau, "Bordeaux", "Toulouse", 2)
+
+afficher("Sommets :", graphes.sommets(reseau))
+afficher("Voisins de Paris :", graphes.voisins(reseau, "Paris"))
+afficher("Arêtes :", graphes.aretes(reseau))
+afficher("Largeur depuis Paris :", graphes.parcours_largeur(reseau, "Paris"))
+afficher("Profondeur depuis Paris :", graphes.parcours_profondeur(reseau, "Paris"))
+afficher("Chemin Paris → Marseille :", graphes.chemin_court(reseau, "Paris", "Marseille"))
+afficher("Distances depuis Paris :", graphes.distances(reseau, "Paris"))
+afficher("Dijkstra depuis Paris :", graphes.dijkstra(reseau, "Paris"))
+afficher("Chemin pondéré Paris → Marseille :", graphes.chemin_pondere(reseau, "Paris", "Marseille"))
+afficher("Composantes :", graphes.composantes(reseau))
+afficher("Connecté :", graphes.est_connecte(reseau), "| Cycle :", graphes.contient_cycle(reseau))
+afficher("Matrice d'adjacence :", graphes.matrice_adjacence(reseau, ["Paris", "Lyon", "Marseille"]))
+
+taches = graphes.creer_graphe()
+graphes.ajouter_arc(taches, "préparer", "cuire")
+graphes.ajouter_arc(taches, "préparer", "assaisonner")
+graphes.ajouter_arc(taches, "cuire", "servir")
+graphes.ajouter_arc(taches, "assaisonner", "servir")
+afficher("Ordre des tâches :", graphes.tri_topologique(taches))
+
+affirmer(graphes.chemin_court(reseau, "Paris", "Marseille") == ["Paris", "Marseille"])
+affirmer(graphes.distances(reseau, "Paris")["Marseille"] == 1)
+affirmer(graphes.chemin_pondere(reseau, "Paris", "Marseille")[0] == 5)
+affirmer(graphes.dijkstra(reseau, "Paris")["Marseille"] == 5)
+affirmer(longueur(graphes.composantes(reseau)) == 2)
+affirmer(non graphes.est_connecte(reseau))
+affirmer(graphes.contient_cycle(reseau))
+affirmer(graphes.tri_topologique(taches)[0] == "préparer")
+afficher("graphes : démonstration OK")
