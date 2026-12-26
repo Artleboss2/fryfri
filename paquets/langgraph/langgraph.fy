@@ -624,16 +624,31 @@ afficher("Paquet « langgraph » installé.")
 #|
 #|         Renvoie {"etapes": [...], "etat": ..., "interrompu": ..., "termine": ...}.
 #|         Chaque étape contient noeud, etat_avant, mise_a_jour et etat_apres.
+#|         Si etat_initial vaut Rien et qu'un point de contrôle existe pour le fil,
+#|         l'exécution reprend depuis ce point, comme invoke.
 #|         """
 #|         opts = soi._verifier_options(options)
+#|         memoire = opts.obtenir("memoire", Rien)
+#|         fil = opts.obtenir("fil", Rien)
 #|         actifs = []
 #|         si etat_initial == Rien:
-#|             etat = {}
-#|             actifs = soi._actifs_initiaux(_copier_valeur(etat))
+#|             point = Rien
+#|             si memoire != Rien et fil != Rien:
+#|                 point = memoire.charger(fil)
+#|             si point != Rien:
+#|                 etat = _copier_valeur(point["etat"])
+#|                 si point.obtenir("termine", Faux) == Vrai:
+#|                     retourner {"etapes": [], "etat": etat, "interrompu": Rien, "termine": Vrai}
+#|                 actifs = point["actifs"][:]
+#|             sinon:
+#|                 etat = {}
+#|                 actifs = soi._actifs_initiaux(_copier_valeur(etat))
 #|         sinon:
 #|             si type(etat_initial) != type({}):
 #|                 lever ErreurType("l'état initial doit être un dictionnaire")
 #|             etat = _copier_valeur(etat_initial)
+#|             si "__interrompu__" dans etat:
+#|                 etat.extraire("__interrompu__")
 #|             actifs = soi._actifs_initiaux(_copier_valeur(etat))
 #|         resultat = soi._executer(etat, actifs, opts)
 #|         retourner {
