@@ -43,7 +43,7 @@ pytorch.entrainer(reseau, [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]], [0, 
 afficher(pytorch.predire(reseau, [[0.0, 0.0], [1.0, 1.0]]))
 ```
 
-Un tenseur est une matrice : `requires_grad=Vrai` active le calcul des gradients, stockés dans `tenseur["grad"]` (liste de lignes). Les gradients s'accumulent jusqu'à `effacer_grad` ou `optimiseur.zero_grad()`.
+Un tenseur est une matrice : `requires_grad=Vrai` active le calcul des gradients, stockés dans `tenseur["grad"]` (liste de lignes). Les gradients des tenseurs feuilles s'accumulent jusqu'à `effacer_grad` ou `optimiseur.zero_grad()` ; ceux des tenseurs intermédiaires sont recalculés à chaque appel de `retropropager`.
 
 ## Licence
 
