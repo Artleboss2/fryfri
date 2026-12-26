@@ -15,9 +15,17 @@ affirmer(longueur(partage["x_apprentissage"][0]) == 2)
 
 normaliseur = scikit_learn.Normaliseur()
 normalises = normaliseur.ajuster_transformer(x)
-afficher("Moyenne de la première colonne normalisée :", scikit_learn._moyenne([ligne[0] pour ligne dans normalises]))
-affirmer(absolu(scikit_learn._moyenne([ligne[0] pour ligne dans normalises])) < 1e-9)
-affirmer(absolu(scikit_learn._ecart_type([ligne[0] pour ligne dans normalises]) - 1.0) < 1e-9)
+colonne = [ligne[0] pour ligne dans normalises]
+total_colonne = 0.0
+carres_colonne = 0.0
+pour valeur dans colonne:
+    total_colonne += valeur
+    carres_colonne += valeur * valeur
+moyenne_colonne = total_colonne / longueur(colonne)
+ecart_colonne = (carres_colonne / longueur(colonne) - moyenne_colonne * moyenne_colonne) ** 0.5
+afficher("Moyenne de la première colonne normalisée :", moyenne_colonne, "écart-type :", ecart_colonne)
+affirmer(absolu(moyenne_colonne) < 1e-9)
+affirmer(absolu(ecart_colonne - 1.0) < 1e-9)
 
 knn = scikit_learn.KPlusProchesVoisins(3)
 knn.ajuster(partage["x_apprentissage"], partage["y_apprentissage"])
