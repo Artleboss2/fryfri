@@ -17,6 +17,12 @@ afficher("Gradient de x :", x["grad"])
 affirmer(absolu(perte["donnees"][0][0] - 7.5) < 1e-9)
 affirmer(absolu(x["grad"][0][0] - 1.0) < 1e-9)
 affirmer(absolu(x["grad"][1][1] - 1.5) < 1e-9)
+pytorch.retropropager(perte)
+afficher("Après un second appel :", x["grad"])
+affirmer(absolu(x["grad"][0][0] - 2.0) < 1e-9)
+affirmer(absolu(x["grad"][1][1] - 3.0) < 1e-9)
+pytorch.effacer_grad(x)
+affirmer(x["grad"] == Rien)
 
 # Gradient d'un produit matriciel avec biais.
 x = pytorch.Tenseur([[1.0, 2.0]], Vrai)
