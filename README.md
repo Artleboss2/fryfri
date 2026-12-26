@@ -40,6 +40,7 @@ afficher(geometrie.aire_cercle(3))
 | Paquet | Contenu |
 |---|---|
 | `affichage_joli` | Affichage indenté et largeur contrôlée des listes, dictionnaires et ensembles (inspiré de pprint) |
+| `agents` | Agents à outils, mémoire de conversation et boucle raisonner-agir sur `langgraph` (**non officiel**, écrit par Artleboss2, pas le dépôt LangChain officiel ; inspiré des agents de LangChain et du schéma ReAct) |
 | `algorithmes` | Tris, recherches, PGCD/PPCM, primalité, crible, diviseurs, Fibonacci |
 | `analyse_numerique` | Intégration, dérivées, racines, interpolation, moindres carrés, polynômes (inspiré de scipy) |
 | `analyse_reseau` | Validation IP/CIDR, ports, commande nmap et lecture des sorties XML ou grepable (inspiré de python-nmap) |
