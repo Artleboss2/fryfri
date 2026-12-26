@@ -46,6 +46,7 @@ afficher(geometrie.aire_cercle(3))
 | `apprentissage` | k plus proches voisins, k-moyennes, régression linéaire, matrice de confusion, précision/rappel (inspiré de scikit-learn) |
 | `arguments_cli` | Analyse d'arguments, options, alias, valeurs par défaut et texte d'aide (inspiré de argparse et click) |
 | `barre_progression` | Barres de progression, durées, débits et temps restant (inspiré de tqdm) |
+| `cache_lru` | Cache en mémoire LRU : éviction, statistiques et mémorisation de fonctions |
 | `chaines` | Analyse et transformation de textes (accents, slug, camel/snake case) |
 | `chemins` | Chemins de fichiers en texte : joindre, normaliser, parent, extension (inspiré de pathlib) |
 | `chiffrement` | Base64, hexadécimal, César, Vigenère, XOR, SHA-256, signature et dérivation de clé (inspiré de cryptography) |
@@ -53,8 +54,10 @@ afficher(geometrie.aire_cercle(3))
 | `couleurs_terminal` | Couleurs et styles ANSI pour le terminal (inspiré de colorama) |
 | `csv_simple` | Analyse et génération de CSV en texte (sans accès aux fichiers) |
 | `dates` | Calendrier grégorien, jour de semaine, formatage, ajout de jours, âge |
+| `diff_texte` | Différences par lignes, mots ou caractères, similarité et diff unifié |
 | `donnees_fictives` | Générateur reproductible de noms, adresses, courriels, sociétés, phrases et dates en français (inspiré de Faker) |
 | `donnees_json` | Analyse et génération JSON avec erreurs détaillées (inspiré de json) |
+| `etats` | Machines à états finies : transitions, gardes, actions, historique, diagramme Mermaid |
 | `exemple` | Paquet d'exemple : `saluer`, `moyenne` |
 | `fractions` | Arithmétique exacte sur des fractions `(numérateur, dénominateur)` |
 | `gabarits` | Moteur de gabarits texte : variables, conditions, boucles et filtres (inspiré de Jinja2) |
@@ -64,6 +67,7 @@ afficher(geometrie.aire_cercle(3))
 | `liens_web` | Analyse et construction d'adresses, paramètres et en-têtes (inspiré de requests et urllib) |
 | `markdown_simple` | Markdown simple vers HTML avec échappement |
 | `matrices` | Calcul matriciel : produit, transposée, déterminant, inverse, résolution (inspiré de numpy) |
+| `planificateur` | Expressions cron à 5 champs : analyse, description en français, prochaines dates |
 | `pourcentages` | Remises, augmentations, variations, taxes, intérêts et prêts |
 | `probabilites` | Combinatoire, statistiques descriptives, espérance |
 | `processeur` | Émulateur de processeur à registres : instructions, mémoire, pile, appels (inspiré d'Unicorn) |
@@ -71,12 +75,14 @@ afficher(geometrie.aire_cercle(3))
 | `schemas` | Validation de dictionnaires par schéma : types, bornes, choix, listes, erreurs détaillées (inspiré de pydantic) |
 | `statistiques` | `moyenne`, `maximum`, `minimum`, `etendue`, `normaliser` |
 | `structures` | `Pile`, `File`, `ListeChainee` |
+| `suggestions` | Distance de Levenshtein, termes proches et suggestions de correction |
 | `tableau_texte` | Tableaux alignés en texte : unicode, simple, Markdown, compact (inspiré de tabulate) |
 | `tableaux_donnees` | Tableaux de données : colonnes, filtres, tri, regroupement, jointure, pivot (inspiré de pandas) |
 | `texte_emballage` | Emballage, indentation, colonnes, cadres et troncature de texte (inspiré de textwrap) |
 | `texte_yaml` | Lecture et écriture YAML simple : objets, listes, scalaires (inspiré de PyYAML) |
 | `unites` | Températures, longueurs, masses, volumes et vitesses |
 | `validation` | E-mails, entiers, décimaux, identifiants, codes postaux, mots de passe |
+| `version_semantique` | Versions sémantiques : analyse, comparaison, plages, tri et incréments |
 | `videos` | Analyse d'adresses vidéo, manifestes M3U8, qualités, durées et noms de fichiers (inspiré de yt-dlp) |
 
 ## Ajouter un paquet
