@@ -514,7 +514,11 @@ def _retropropager_noeud(noeud, g):
 
 
 def retropropager(tenseur):
-    """Calcule les gradients de tous les tenseurs qui ont requires_grad=Vrai."""
+    """Calcule les gradients de tous les tenseurs qui ont requires_grad=Vrai.
+
+    Les gradients des feuilles s'accumulent entre les appels ; ceux des tenseurs
+    intermédiaires sont recalculés à chaque appel.
+    """
     si non _est_tenseur(tenseur):
         lever ErreurType("retropropager attend un tenseur")
     si non tenseur["requires_grad"]:
@@ -523,7 +527,15 @@ def retropropager(tenseur):
     ordre = []
     _collecter(tenseur, vus, ordre)
     lignes, colonnes = tenseur["_forme"]
-    tenseur["grad"] = _uns_matrice(lignes, colonnes)
+    pour noeud dans ordre:
+        si noeud["_op"] != "":
+            noeud["grad"] = Rien
+    si tenseur["_op"] == "" et tenseur["grad"] != Rien:
+        pour i dans intervalle(lignes):
+            pour j dans intervalle(colonnes):
+                tenseur["grad"][i][j] += 1.0
+    sinon:
+        tenseur["grad"] = _uns_matrice(lignes, colonnes)
     i = longueur(ordre) - 1
     tantque i >= 0:
         noeud = ordre[i]
