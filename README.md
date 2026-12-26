@@ -84,6 +84,7 @@ afficher(geometrie.aire_cercle(3))
 | `jetons` | Jetons JWT signés en HS256 et vérifiés sans dépendance (inspiré de PyJWT et jose) |
 | `journal` | Journalisation structurée à niveaux, gestionnaires mémoire, rappels et hiérarchie (inspiré de logging) |
 | `jours_feries` | Jours fériés français, Alsace-Moselle, ponts et jours ouvrés (inspiré de holidays et workalendar) |
+| `langgraph` | Graphes d'états, routage conditionnel, branches parallèles, points de contrôle et reprise (**non officiel**, écrit par Artleboss2, pas le dépôt LangGraph officiel ; inspiré de LangGraph) |
 | `liens_web` | Analyse et construction d'adresses, paramètres et en-têtes (inspiré de requests et urllib) |
 | `markdown_simple` | Markdown simple vers HTML avec échappement |
 | `matrices` | Calcul matriciel : produit, transposée, déterminant, inverse, résolution (inspiré de numpy) |
@@ -94,8 +95,10 @@ afficher(geometrie.aire_cercle(3))
 | `pourcentages` | Remises, augmentations, variations, taxes, intérêts et prêts |
 | `probabilites` | Combinatoire, statistiques descriptives, espérance |
 | `processeur` | Émulateur de processeur à registres : instructions, mémoire, pile, appels (inspiré d'Unicorn) |
+| `pytorch` | Tenseurs, différentiation automatique, couches, softmax et SGD (**non officiel**, écrit par Artleboss2, pas le dépôt PyTorch officiel ; inspiré de PyTorch) |
 | `requetes_sql` | Construction et analyse de requêtes SQL en texte : SELECT, INSERT, UPDATE, DELETE, paramètres (inspiré de sqlite3 et SQLAlchemy) |
 | `schemas` | Validation de dictionnaires par schéma : types, bornes, choix, listes, erreurs détaillées (inspiré de pydantic) |
+| `scikit_learn` | Arbre CART, forêt aléatoire, Bayes, régressions, KMeans, Pipeline et validation croisée (**non officiel**, écrit par Artleboss2, pas le dépôt scikit-learn officiel ; inspiré de scikit-learn) |
 | `similarite` | Distances et similarités entre chaînes : Levenshtein bit-parallèle, Damerau-Levenshtein, Jaro-Winkler, n-grammes, Soundex (inspiré de rapidfuzz, textdistance et jellyfish) |
 | `statistiques` | `moyenne`, `maximum`, `minimum`, `etendue`, `normaliser` |
 | `structure_binaire` | Encodage et décodage binaire : entiers, varints, zigzag, flottants IEEE 754 et hexadécimal (inspiré de struct) |
@@ -109,6 +112,7 @@ afficher(geometrie.aire_cercle(3))
 | `texte_emballage` | Emballage, indentation, colonnes, cadres et troncature de texte (inspiré de textwrap) |
 | `texte_toml` | Lecture et écriture TOML en texte (inspiré de tomllib et tomli) |
 | `texte_yaml` | Lecture et écriture YAML simple : objets, listes, scalaires (inspiré de PyYAML) |
+| `transformers` | Tokenizer BPE, attention masquée, blocs transformeurs et classeur de texte (**non officiel**, écrit par Artleboss2, pas le dépôt Hugging Face officiel ; inspiré de transformers) |
 | `unites` | Températures, longueurs, masses, volumes et vitesses |
 | `validation` | E-mails, entiers, décimaux, identifiants, codes postaux, mots de passe |
 | `version_semantique` | Versions sémantiques : analyse, comparaison, plages, tri et incréments |
