@@ -1,0 +1,27 @@
+importer bissection
+
+l = [1, 3, 3, 5, 7, 9]
+affirmer(bissection.indice_gauche(l, 3) == 1)
+affirmer(bissection.indice_droite(l, 3) == 3)
+affirmer(bissection.indice_gauche(l, 4) == 3)
+affirmer(bissection.recherche(l, 7) == 4)
+affirmer(bissection.recherche(l, 4) == -1)
+affirmer(bissection.contient(l, 9))
+affirmer(non bissection.contient(l, 2))
+affirmer(bissection.plage(l, 3, 7) == (1, 4))
+affirmer(bissection.plage(l, 3, 7, Faux, Vrai) == (3, 5))
+affirmer(bissection.extraire_plage(l, 3, 9, Vrai, Vrai) == [3, 3, 5, 7, 9])
+affirmer(bissection.compter_plage(l, 2, 8) == 4)
+affirmer(bissection.premier_superieur(l, 3) == 5)
+affirmer(bissection.dernier_inferieur(l, 3) == 1)
+affirmer(bissection.premier_superieur([1, 2], 5) == Rien)
+affirmer(bissection.dernier_inferieur([1, 2], 1) == Rien)
+m = [1, 4, 6]
+affirmer(bissection.inserer(m, 4) == 2)
+affirmer(m == [1, 4, 4, 6])
+affirmer(bissection.inserer_gauche(m, 4) == 1)
+affirmer(m == [1, 4, 4, 4, 6])
+affirmer(bissection.fusionner([1, 3, 5], [2, 4, 6, 8]) == [1, 2, 3, 4, 5, 6, 8])
+grand = liste(intervalle(0, 2000, 2))
+affirmer(bissection.recherche(grand, 1500) == 750)
+afficher("bissection :", bissection.recherche(grand, 1500), bissection.plage(l, 3, 7))
