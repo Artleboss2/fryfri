@@ -134,6 +134,13 @@ afficher("État du fil relu :", final)
 affirmer(final["fini"] == Vrai et final["etapes"] == ["e1", "e2", "e3"])
 memoire.oublier("fil-1")
 affirmer(memoire.charger("fil-1") == Rien et longueur(memoire.fils()) == 0)
+memoire_flux = langgraph.Memoire()
+memoire_graphe.invoke({"note": "départ", "etapes": []}, {"memoire": memoire_flux, "fil": "fil-2", "interruption_avant": ["e2"]})
+trace_reprise = memoire_graphe.flux(Rien, {"memoire": memoire_flux, "fil": "fil-2"})
+afficher("Flux après reprise :", [etape["noeud"] pour etape dans trace_reprise["etapes"]])
+affirmer(trace_reprise["termine"] == Vrai)
+affirmer([etape["noeud"] pour etape dans trace_reprise["etapes"]] == ["e2", "e3"])
+affirmer(trace_reprise["etat"]["fini"] == Vrai)
 
 # 6. Réducteurs directs.
 afficher("Fusionner :", langgraph.reducteur_fusionner({"a": 1}, {"b": 2}))
