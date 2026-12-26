@@ -1,0 +1,60 @@
+importer encodage_texte
+
+texte = "Frython : é à €"
+octets = encodage_texte.encoder_texte(texte, "utf-8")
+affirmer(encodage_texte.decoder_octets(octets, "utf-8") == texte)
+affirmer(encodage_texte.decoder_octets(octets) == texte)
+affirmer(encodage_texte.detecter_encodage(octets) == "utf-8")
+affirmer(encodage_texte.valider_utf8(octets))
+affirmer(encodage_texte.decoder_octets([70, 114, 121], "utf-8") == "Fry")
+affirmer(encodage_texte.detecter_encodage([70, 114, 121]) == "ascii")
+latin = encodage_texte.encoder_texte("café", "latin-1")
+affirmer(latin == [99, 97, 102, 233])
+affirmer(encodage_texte.decoder_latin1(latin) == "café")
+affirmer(encodage_texte.decoder_octets([128, 147, 148], "cp1252") == "€“”")
+affirmer(encodage_texte.detecter_encodage([128, 147]) == "cp1252")
+affirmer(encodage_texte.detecter_encodage([233]) == "latin-1")
+affirmer(encodage_texte.encoder_texte("€", "cp1252") == [128])
+affirmer(encodage_texte.encoder_texte("é“", "cp1252") == [233, 147])
+bom = encodage_texte.encoder_texte("salut", "utf-8-sig")
+affirmer(bom == [239, 187, 191, 115, 97, 108, 117, 116])
+affirmer(encodage_texte.detecter_encodage(bom) == "utf-8-sig")
+affirmer(encodage_texte.decoder_octets(bom) == "salut")
+utf16 = encodage_texte.encoder_texte("é€", "utf-16-le")
+affirmer(encodage_texte.decoder_octets(utf16, "utf-16-le") == "é€")
+affirmer(encodage_texte.decoder_utf16([61, 216, 0, 222], Vrai) == "😀")
+affirmer(encodage_texte.encoder_texte("😀", "utf-16-le") == [61, 216, 0, 222])
+affirmer(encodage_texte.detecter_encodage([255, 254, 65, 0]) == "utf-16-le")
+affirmer(encodage_texte.reparer_mojibake("FranÃ§ais") == "Français")
+affirmer(encodage_texte.reparer_mojibake("Ã©tÃ©") == "été")
+affirmer(encodage_texte.reparer_mojibake("déjà correct") == "déjà correct")
+affirmer(encodage_texte.reparer_mojibake("l’été") == "l’été")
+affirmer(encodage_texte.nettoyer_texte("a" + caractere(0) + "b" + caractere(65279)) == "a b")
+analyse = encodage_texte.analyser_octets(octets)
+affirmer(analyse["utf8_valide"])
+affirmer(analyse["encodage"] == "utf-8")
+affirmer(analyse["bom"] == "aucun")
+affirmer(analyse["longueur"] == longueur(octets))
+affirmer(non encodage_texte.valider_utf8([192, 175]))
+affirmer(non encodage_texte.valider_utf8([226, 130]))
+essayer:
+    encodage_texte.decoder_utf8([65, 255, 66])
+    affirmer(Faux)
+sauf ErreurValeur comme e:
+    affirmer("position 1" dans e.message)
+essayer:
+    encodage_texte.decoder_utf8([226, 130])
+    affirmer(Faux)
+sauf ErreurValeur comme e:
+    affirmer("tronqué" dans e.message)
+essayer:
+    encodage_texte.encoder_texte("€", "ascii")
+    affirmer(Faux)
+sauf ErreurValeur:
+    affirmer(Vrai)
+essayer:
+    encodage_texte.decoder_octets([65], "inconnu")
+    affirmer(Faux)
+sauf ErreurValeur:
+    affirmer(Vrai)
+afficher("encodage_texte :", encodage_texte.reparer_mojibake("FranÃ§ais"), analyse["encodage"], longueur(octets))
