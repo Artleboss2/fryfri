@@ -1,0 +1,41 @@
+importer chemins_json
+
+donnees = {"boutique": {"nom": "Frython", "articles": [{"nom": "clavier", "prix": 49.9, "stock": 12, "tags": ["info", "bureau"]}, {"nom": "souris", "prix": 19.5, "stock": 0, "tags": ["info"]}, {"nom": "livre", "prix": 29.0, "stock": 5, "tags": ["lecture"]}], "adresse": {"ville": "Paris", "code": "75001"}}}
+affirmer(chemins_json.interroger(donnees, "$.boutique.nom") == ["Frython"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.adresse.ville") == ["Paris"])
+affirmer(chemins_json.interroger(donnees, "$['boutique']['adresse']['code']") == ["75001"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.articles[0].nom") == ["clavier"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.articles[-1].nom") == ["livre"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.articles[0].tags[1]") == ["bureau"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.articles[*].nom") == ["clavier", "souris", "livre"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.articles[0:2].nom") == ["clavier", "souris"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.articles[::2].nom") == ["clavier", "livre"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.articles[?(@.stock > 0)].nom") == ["clavier", "livre"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.articles[?(@.prix <= 19.5)].nom") == ["souris"])
+affirmer(chemins_json.interroger(donnees, "$.boutique.articles[?(@.nom == 'livre')].prix") == [29.0])
+affirmer(chemins_json.interroger(donnees, "$..nom") == ["Frython", "clavier", "souris", "livre"])
+affirmer(chemins_json.interroger(donnees, "$..ville") == ["Paris"])
+affirmer(longueur(chemins_json.interroger(donnees, "$.boutique.*")) == 3)
+affirmer(chemins_json.premier(donnees, "$.absent", "défaut") == "défaut")
+affirmer(chemins_json.premier(donnees, "$.boutique.articles[0].prix") == 49.9)
+n = chemins_json.modifier(donnees, "$.boutique.articles[?(@.nom == 'souris')]", "rupture")
+affirmer(n == 0)
+n = chemins_json.modifier(donnees, "$.boutique.articles[1].stock", 7)
+affirmer(n == 1)
+affirmer(donnees["boutique"]["articles"][1]["stock"] == 7)
+n = chemins_json.modifier(donnees, "$.boutique.adresse.ville", "Lyon")
+affirmer(n == 1)
+affirmer(chemins_json.premier(donnees, "$.boutique.adresse.ville") == "Lyon")
+etapes = chemins_json.analyser_chemin("$.a[0].b")
+affirmer(longueur(etapes) == 3)
+essayer:
+    chemins_json.interroger(donnees, "boutique")
+    affirmer(Faux)
+sauf ErreurValeur:
+    affirmer(Vrai)
+essayer:
+    chemins_json.interroger(donnees, "$.a[")
+    affirmer(Faux)
+sauf ErreurValeur:
+    affirmer(Vrai)
+afficher("chemins_json :", chemins_json.interroger(donnees, "$..nom"))
