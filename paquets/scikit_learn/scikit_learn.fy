@@ -1142,7 +1142,6 @@ afficher("Paquet « scikit_learn » installé.")
 #|         lever ErreurValeur("metrique doit valoir « exactitude », « r2 » ou « eqm »")
 #|     indices = _melanger_indices(longueur(x), graine)
 #|     n = longueur(x)
-#|     nombre_test = n - n // plis
 #|     scores = []
 #|     pour pli dans intervalle(plis):
 #|         debut = pli * (n // plis)
